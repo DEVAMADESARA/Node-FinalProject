@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Task Manager</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="container">
+    <h1>Categories</h1>
+
+    <% if (message) { %>
+    <div class="alert alert-success"><%= message %></div>
+    <% } %>
+
+    <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <div class="card">
+      <form action="/categories" method="POST" class="category-form">
+        <input type="text" name="name" placeholder="Category name" required>
+        <input type="text" name="description" placeholder="Description (optional)">
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+
+      <% if (categories && categories.length > 0) { %>
+      <ul class="task-list">
+        <% categories.forEach(function(cat) { %>
+        <li class="task-item">
+          <div class="task-item-body">
+            <h2><%= cat.name %></h2>
+            <% if (cat.description) { %><p><%= cat.description %></p><% } %>
+          </div>
+          <form action="/categories/<%= cat._id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Delete this category?');">
+            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+          </form>
+        </li>
+        <% }); %>
+      </ul>
+      <% } else { %>
+      <p class="empty-state">No categories yet.</p>
+      <% } %>
+    </div>
+  </main>
+</body>
+</html>

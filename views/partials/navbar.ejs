@@ -1,0 +1,20 @@
+<nav class="navbar">
+  <a href="/tasks" class="navbar-brand">Task Manager</a>
+
+  <% if (typeof user !== 'undefined' && user) { %>
+  <div class="navbar-links">
+  <% if (user.role === 'admin') { %>
+    <a href="/tasks" class="<%= typeof listType !== 'undefined' && listType === 'my' ? 'active' : '' %>">My Tasks</a>
+    <a href="/tasks/all" class="<%= typeof listType !== 'undefined' && listType === 'all' ? 'active' : '' %>">All User Tasks</a>
+    <a href="/categories">Categories</a>
+  <% } else { %>
+    <a href="/tasks" class="active">My Tasks</a>
+  <% } %>
+    <a href="/tasks/new">New Task</a>
+    <span class="navbar-user"><%= user.username %> (<%= user.role %>)</span>
+    <form action="/logout" method="POST" class="inline-form">
+      <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>
+    </form>
+  </div>
+  <% } %>
+</nav>

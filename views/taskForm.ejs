@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> | Task Manager</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+
+  <main class="container">
+    <h1><%= title %></h1>
+
+    <% if (error) { %>
+    <div class="alert alert-error"><%= error %></div>
+    <% } %>
+
+    <div class="card">
+      <form action="<%= task && task._id ? '/tasks/' + task._id : '/tasks' %>" method="POST">
+        <% if (task && task._id && typeof from !== 'undefined' && from) { %>
+        <input type="hidden" name="from" value="<%= from %>">
+        <% } %>
+
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input type="text" id="title" name="title" value="<%= task ? task.title : '' %>" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" name="description"><%= task ? task.description : '' %></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="pending" <%= task && task.status === 'pending' ? 'selected' : '' %>>Pending</option>
+            <option value="in-progress" <%= task && task.status === 'in-progress' ? 'selected' : '' %>>In Progress</option>
+            <option value="completed" <%= task && task.status === 'completed' ? 'selected' : '' %>>Completed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <select id="category" name="category">
+            <option value="">None</option>
+            <% categories.forEach(function(cat) { %>
+            <option value="<%= cat._id %>" <%= task && task.category && (task.category._id || task.category).toString() === cat._id.toString() ? 'selected' : '' %>>
+              <%= cat.name %>
+            </option>
+            <% }); %>
+          </select>
+        </div>
+
+        <% if (user.role === 'admin' && users.length > 0) { %>
+        <div class="form-group">
+          <label for="assignUser">Assign to User</label>
+          <select id="assignUser" name="assignUser">
+            <option value="">Myself</option>
+            <% users.forEach(function(u) { %>
+            <option value="<%= u._id %>" <%= task && task.user && task.user.toString() === u._id.toString() ? 'selected' : '' %>>
+              <%= u.username %>
+            </option>
+            <% }); %>
+          </select>
+        </div>
+        <% } %>
+
+        <button type="submit" class="btn btn-primary"><%= task && task._id ? 'Update Task' : 'Create Task' %></button>
+        <a href="<%= typeof from !== 'undefined' && from === 'all' ? '/tasks/all' : '/tasks' %>" class="btn btn-secondary">Cancel</a>
+      </form>
+    </div>
+  </main>
+</body>
+</html>
